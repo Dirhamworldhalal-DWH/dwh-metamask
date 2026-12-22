@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Ajoutez Dirham World Halal (DWH) à MetaMask sur BNB Smart Chain.">
+<title>Dirham World Halal | DWH</title>
+
+<style>
+:root {
+  --gold: #e7c36b;
+  --gold-dark: #9e762b;
+  --black: #090909;
+  --white: #f5f0e5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, #382a12 0%, #15120c 35%, #080808 75%);
+  color: var(--gold);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 490px;
+  padding: 30px 22px;
+  text-align: center;
+  background: rgba(12,12,12,.96);
+  border: 1px solid var(--gold-dark);
+  border-radius: 20px;
+  box-shadow: 0 0 45px rgba(231,195,107,.10);
+}
+
+.logo {
+  display: block;
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  margin: 0 auto 18px;
+}
+
+h1 {
+  font-size: 26px;
+  letter-spacing: 2px;
+  margin: 10px 0;
+}
+
+.subtitle {
+  color: #d1c6a9;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.separator {
+  height: 1px;
+  margin: 24px 0;
+  background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+}
+
+.details {
+  padding: 18px;
+  border: 1px solid #665127;
+  border-radius: 12px;
+  background: #14130f;
+  text-align: left;
+}
+
+.details p {
+  margin: 12px 0;
+  color: var(--white);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.details strong { color: var(--gold); }
+
+.address {
+  overflow-wrap: anywhere;
+  font-size: 12px !important;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 17px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #a87925, #f3d47c);
+  color: #111;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.copy-button {
+  background: transparent;
+  border: 1px solid var(--gold-dark);
+  color: var(--gold);
+  font-size: 13px;
+}
+
+#status {
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 10px;
+  color: var(--white);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  margin-top: 20px;
+  color: #9e947d;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+footer {
+  margin-top: 24px;
+  color: #766b53;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<img
+  class="logo"
+  src="https://raw.githubusercontent.com/Dirhamworldhalal-DWH/Dirhamworldhalal-DWH-/refs/heads/main/Logo.svg"
+  alt="Dirham World Halal"
+>
+
+<h1>DIRHAM WORLD HALAL</h1>
+
+<p class="subtitle">
+  Intégration officielle du token DWH dans votre portefeuille MetaMask.
+</p>
+
+<div class="separator"></div>
+
+<section class="details">
+  <p><strong>Nom :</strong> Dirham World Halal</p>
+  <p><strong>Symbole :</strong> DWH</p>
+  <p><strong>Réseau :</strong> BNB Smart Chain</p>
+  <p><strong>Chain ID :</strong> 56</p>
+  <p><strong>Décimales :</strong> 18</p>
+  <p class="address">
+    <strong>Contrat officiel :</strong><br>
+    <span id="contractAddress">0x559e10189ECE533Bf0C289961eEff1Bb41755cb3</span>
+  </p>
+</section>
+
+<button id="addButton" type="button">
+  AJOUTER DWH À METAMASK
+</button>
+
+<button id="copyButton" class="copy-button" type="button">
+  COPIER L'ADRESSE DU CONTRAT
+</button>
+
+<div id="status" role="status" aria-live="polite">
+  Ouvrez cette page dans le navigateur MetaMask pour ajouter DWH.
+</div>
+
+<p class="notice">
+  L'ajout du token ne nécessite aucune transaction.
+  Vous gardez le contrôle de votre portefeuille.
+  Aucune phrase de récupération ni clé privée ne vous sera demandée.
+</p>
+
+<p class="notice">
+  <a
+    href="https://bscscan.com/token/0x559e10189ECE533Bf0C289961eEff1Bb41755cb3"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Vérifier le contrat sur BscScan
+  </a>
+</p>
+
+<footer>
+  DIRHAM WORLD HALAL · DWH
+</footer>
+
+</main>
+
+<script>
+"use strict";
+
+const CONTRACT =
+  "0x559e10189ECE533Bf0C289961eEff1Bb41755cb3";
+
+const CHAIN_ID = "0x38";
+
+const LOGO =
+  "https://raw.githubusercontent.com/Dirhamworldhalal-DWH/Dirhamworldhalal-DWH-/refs/heads/main/Logo.svg";
+
+const BSC_CONFIGURATION = {
+  chainId: CHAIN_ID,
+  chainName: "BNB Smart Chain",
+  nativeCurrency: {
+    name: "BNB",
+    symbol: "BNB",
+    decimals: 18
+  },
+  rpcUrls: [
+    "https://bsc-dataseed.binance.org/"
+  ],
+  blockExplorerUrls: [
+    "https://bscscan.com/"
+  ]
+};
+
+const addButton = document.getElementById("addButton");
+const copyButton = document.getElementById("copyButton");
+const statusElement = document.getElementById("status");
+
+function displayStatus(message) {
+  statusElement.textContent = message;
+}
+
+function getErrorMessage(error) {
+  if (error && error.code === 4001) {
+    return "Vous avez refusé la demande dans MetaMask.";
+  }
+
+  if (error && error.code === 4902) {
+    return "Impossible d'ajouter le réseau BNB Smart Chain.";
+  }
+
+  if (error && error.code === -32602) {
+    return "Paramètres rejetés par MetaMask. Vérifiez le contrat et le réseau.";
+  }
+
+  return error && error.message
+    ? error.message
+    : "Une erreur inattendue est survenue.";
+}
+
+async function switchToBSC(provider) {
+  let chainId = await provider.request({
+    method: "eth_chainId"
+  });
+
+  if (chainId.toLowerCase() !== CHAIN_ID) {
+    try {
+      await provider.request({
+        method: "wallet_switchEthereumChain",
+        params: [{ chainId: CHAIN_ID }]
+      });
+    } catch (error) {
+      if (error.code !== 4902) {
+        throw error;
+      }
+
+      await provider.request({
+        method: "wallet_addEthereumChain",
+        params: [BSC_CONFIGURATION]
+      });
+    }
+  }
+
+  chainId = await provider.request({
+    method: "eth_chainId"
+  });
+
+  if (chainId.toLowerCase() !== CHAIN_ID) {
+    await provider.request({
+      method: "wallet_switchEthereumChain",
+      params: [{ chainId: CHAIN_ID }]
+    });
+  }
+
+  chainId = await provider.request({
+    method: "eth_chainId"
+  });
+
+  if (chainId.toLowerCase() !== CHAIN_ID) {
+    throw new Error(
+      "Le portefeuille n'est pas connecté au réseau BNB Smart Chain."
+    );
+  }
+}
+
+addButton.addEventListener("click", async () => {
+  addButton.disabled = true;
+
+  try {
+    const provider = window.ethereum;
+
+    if (!provider || typeof provider.request !== "function") {
+      throw new Error(
+        "MetaMask n'est pas détecté. Ouvrez cette page dans le navigateur MetaMask."
+      );
+    }
+
+    displayStatus("Vérification du réseau...");
+
+    await switchToBSC(provider);
+
+    displayStatus(
+      "BNB Smart Chain confirmé. Veuillez confirmer l'ajout du DWH dans MetaMask."
+    );
+
+    const result = await provider.request({
+      method: "wallet_watchAsset",
+      params: {
+        type: "ERC20",
+        options: {
+          address: CONTRACT,
+          symbol: "DWH",
+          decimals: 18,
+          image: LOGO
+        }
+      }
+    });
+
+    if (result === true) {
+      displayStatus(
+        "DWH a été ajouté avec succès à votre portefeuille MetaMask."
+      );
+    } else {
+      displayStatus(
+        "La demande n'a pas été acceptée. Vous pouvez réessayer."
+      );
+    }
+
+  } catch (error) {
+    displayStatus("Erreur : " + getErrorMessage(error));
+
+  } finally {
+    addButton.disabled = false;
+  }
+});
+
+copyButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(CONTRACT);
+    displayStatus("Adresse du contrat DWH copiée.");
+  } catch (error) {
+    displayStatus(
+      "Copie indisponible. Sélectionnez manuellement l'adresse affichée."
+    );
+  }
+});
+</script>
+
+</body>
+</html>
